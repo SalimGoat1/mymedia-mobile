@@ -1,90 +1,287 @@
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#10121b">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MyMedia">
-  
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10121b">
-<title>MyMedia</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#10121b;color:white;font-family:Arial,sans-serif;padding:25px 18px}
-header{display:flex;align-items:center;gap:12px;margin:25px 0 45px}
-.logo{background:#7455ed;padding:13px;border-radius:14px;font-size:24px}
-h1{font-size:25px;margin:0}
-p{color:#a5a7b5;line-height:1.6}
-main{max-width:500px;margin:auto}
-h2{font-size:25px;margin-bottom:8px}
-.panel{background:#1b1e2b;border:1px solid #303344;border-radius:18px;padding:20px;margin-top:25px}
-label{display:block;margin:20px 0 10px;color:#ddd}
-input,select{width:100%;padding:16px;border-radius:11px;border:1px solid #3a3e50;background:#111522;color:white;font-size:15px}
-button{width:100%;padding:16px;border:0;border-radius:11px;background:#7958f5;color:white;font-size:16px;font-weight:bold;margin-top:20px}
-.note{font-size:12px;margin-top:18px}
-footer{text-align:center;color:#737789;font-size:12px;margin-top:45px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b20">
+  <title>MyMedia - Téléchargement multimédia</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #100b20;
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding: 25px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      margin: 20px 0 8px;
+      color: #b99aff;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aaa2bd;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: #1d1630;
+      border: 1px solid #392b54;
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 9px;
+      font-size: 14px;
+      color: #ddd5ee;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #493965;
+      border-radius: 10px;
+      background: #100b20;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #a77bff;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 22px;
+      border: none;
+      border-radius: 10px;
+      background: #8955e8;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #status {
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 10px;
+      background: #100b20;
+      color: #d7c8f5;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      display: none;
+    }
+
+    .note {
+      margin-top: 20px;
+      color: #9289a5;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #766c8b;
+      font-size: 12px;
+    }
+
+    a { color: #c6aaff; }
+  </style>
 </head>
+
 <body>
-<main>
-<header>
-<div class="logo">▶</div>
-<div>
-<h1>MyMedia</h1>
-<p style="margin:4px 0">Your personal media space</p>
-</div>
-</header>
+  <main class="container">
+    <div class="logo">MyMedia</div>
+    <div class="subtitle">Votre espace multimédia</div>
 
-<h2>Télécharge tes médias.</h2>
-<p>Une interface simple pour retrouver et gérer tes contenus autorisés.</p>
+    <section class="panel">
+      <label for="url">Collez votre lien ici</label>
+      <input
+        type="url"
+        id="url"
+        placeholder="https://exemple.com/video.mp4"
+        autocomplete="url"
+      >
 
-<div class="panel">
-<label for="url">Lien du média</label>
-<input id="url" type="url" placeholder="Colle ton lien ici...">
+      <label for="format">Format souhaité</label>
+      <select id="format">
+        <option value="mp4">Vidéo MP4</option>
+        <option value="mp3">Audio MP3</option>
+      </select>
 
-<label for="format">Format souhaité</label>
-<select id="format">
-<option value="mp4">Vidéo MP4</option>
-<option value="mp3">Audio MP3</option>
-</select>
+      <button id="startButton" onclick="processLink()">
+        Continuer
+      </button>
 
-<label for="quality">Qualité souhaitée</label>
-<select id="quality">
-<option>Meilleure qualité disponible</option>
-<option>1080p</option>
-<option>720p</option>
-<option>480p</option>
-</select>
+      <div id="status" role="status"></div>
+    </section>
 
-<button onclick="prepare()">Continuer</button>
-<p id="status" class="note">Le moteur de traitement sera connecté dans une prochaine étape.</p>
-</div>
+    <p class="note">
+      Les fichiers doivent être accessibles et leur téléchargement autorisé.
+      Les plateformes externes restent soumises à leurs propres règles.
+    </p>
 
-<footer>MYMEDIA • Version 1.0</footer>
-</main>
+    <div class="footer">MyMedia · Version 1.0</div>
+  </main>
 
-<script>
-function prepare(){
-const url=document.getElementById('url').value;
-const status=document.getElementById('status');
-if(!url){
-status.textContent="Veuillez coller un lien.";
-return;
-}
-try{
-new URL(url);
-status.textContent="Lien enregistré dans l'interface. Le moteur de téléchargement reste à connecter.";
-}catch(e){
-status.textContent="Veuillez saisir un lien valide.";
-}
-}
-</script>
+  <script>
+    const urlInput = document.getElementById("url");
+    const formatInput = document.getElementById("format");
+    const statusBox = document.getElementById("status");
+    const startButton = document.getElementById("startButton");
+
+    function showStatus(message) {
+      statusBox.style.display = "block";
+      statusBox.textContent = message;
+    }
+
+    async function processLink() {
+      const rawUrl = urlInput.value.trim();
+      const format = formatInput.value;
+
+      if (!rawUrl) {
+        showStatus("Veuillez coller un lien avant de continuer.");
+        return;
+      }
+
+      let parsedUrl;
+
+      try {
+        parsedUrl = new URL(rawUrl);
+
+        if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+          throw new Error("Adresse non autorisée");
+        }
+      } catch {
+        showStatus("Le lien est invalide. Vérifiez son adresse.");
+        return;
+      }
+
+      const host = parsedUrl.hostname.toLowerCase();
+
+      const platforms = [
+        "youtube.com", "youtu.be",
+        "tiktok.com",
+        "instagram.com",
+        "facebook.com",
+        "vimeo.com",
+        "x.com", "twitter.com"
+      ];
+
+      const isPlatform = platforms.some(
+        domain => host === domain || host.endsWith("." + domain)
+      );
+
+      if (isPlatform) {
+        showStatus(
+          "Lien de plateforme reconnu. MyMedia ne contourne pas les protections de téléchargement. " +
+          "Vous pouvez ouvrir le contenu sur la plateforme et utiliser ses options officielles."
+        );
+
+        const link = document.createElement("a");
+        link.href = parsedUrl.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Ouvrir le contenu";
+        statusBox.appendChild(document.createElement("br"));
+        statusBox.appendChild(link);
+        return;
+      }
+
+      const path = parsedUrl.pathname.toLowerCase();
+      const isMp4 = path.endsWith(".mp4");
+      const isMp3 = path.endsWith(".mp3");
+
+      if (!isMp4 && !isMp3) {
+        showStatus(
+          "Ce lien ne semble pas pointer directement vers un fichier MP4 ou MP3. " +
+          "Un lien de page web ne suffit pas : il faut une adresse de fichier accessible."
+        );
+        return;
+      }
+
+      if ((format === "mp4" && !isMp4) ||
+          (format === "mp3" && !isMp3)) {
+        showStatus(
+          "Le fichier fourni est au format " +
+          (isMp4 ? "MP4" : "MP3") +
+          ". Ce prototype ne convertit pas encore les formats."
+        );
+        return;
+      }
+
+      startButton.disabled = true;
+      startButton.textContent = "Vérification...";
+
+      showStatus("Vérification de l'accès au fichier...");
+
+      try {
+        const response = await fetch(parsedUrl.href);
+
+        if (!response.ok) {
+          throw new Error("Fichier inaccessible");
+        }
+
+        const blob = await response.blob();
+
+        const objectUrl = URL.createObjectURL(blob);
+        const downloadLink = document.createElement("a");
+
+        downloadLink.href = objectUrl;
+        downloadLink.download = isMp4 ? "mymedia-video.mp4" : "mymedia-audio.mp3";
+
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+
+        showStatus("Téléchargement lancé.");
+
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+
+      } catch (error) {
+        showStatus(
+          "Le navigateur ne peut pas récupérer ce fichier directement. " +
+          "Le serveur peut bloquer l'accès externe (CORS) ou demander une autorisation. " +
+          "Aucun téléchargement n'a été effectué."
+        );
+      } finally {
+        startButton.disabled = false;
+        startButton.textContent = "Continuer";
+      }
+    }
+  </script>
 </body>
 </html>

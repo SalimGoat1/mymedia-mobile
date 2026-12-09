@@ -1,0 +1,93 @@
+
+const http = require("http");
+
+const PORT = process.env.PORT || 3000;
+const SITE = "https://salimgoat1.github.io";
+
+const server = http.createServer((req, res) => {
+  res.setHeader("Access-Control-Allow-Origin", SITE);
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    res.writeHead(204);
+    return res.end();
+  }
+
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+
+  if (req.url === "/api/health" && req.method === "GET") {
+    res.writeHead(200);
+    return res.end(JSON.stringify({
+      status: "ok",
+      app: "MyMedia",
+      message: "Backend connecté"
+    }));
+  }
+
+  if (req.url === "/api/inspect" && req.method === "POST") {
+    let body = "";
+
+    req.on("data", chunk => {
+      body += chunk;
+      if (body.length > 10000) req.destroy();
+    });
+
+    req.on("end", () => {
+      try {
+        const data = JSON.parse(body);
+        const url = new URL(data.url);
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+          throw new Error("URL non autorisée");
+        }
+
+        const host = url.hostname.toLowerCase();
+        const platforms = [
+          "youtube.com", "youtu.be", "tiktok.com",
+          "instagram.com", "facebook.com",
+          "vimeo.com", "x.com", "twitter.com"
+        ];
+
+        const isPlatform = platforms.some(
+          domain => host === domain || host.endsWith("." + domain)
+        );
+
+        const path = url.pathname.toLowerCase();
+        const format = path.endsWith(".mp4")
+          ? "mp4"
+          : path.endsWith(".mp3")
+          ? "mp3"
+          : null;
+
+        res.writeHead(200);
+        return res.end(JSON.stringify({
+          valid: true,
+          type: isPlatform ? "platform" : format ? "direct_file" : "unknown",
+          format,
+          message: isPlatform
+            ? "Plateforme reconnue"
+            : format
+            ? "Lien direct reconnu"
+            : "Type de lien non reconnu"
+        }));
+
+      } catch {
+        res.writeHead(400);
+        return res.end(JSON.stringify({
+          valid: false,
+          message: "Lien invalide"
+        }));
+      }
+    });
+
+    return;
+  }
+
+  res.writeHead(404);
+  res.end(JSON.stringify({ message: "Route introuvable" }));
+});
+
+server.listen(PORT, () => {
+  console.log("MyMedia backend lancé sur le port " + PORT);
+});
